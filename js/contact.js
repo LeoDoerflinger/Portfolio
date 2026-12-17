@@ -1,5 +1,4 @@
-/* Contact actions, clipboard, and WhatsApp integration */
-
+// Contact actions, clipboard copy, and direct WhatsApp / mailto integration.
 (function () {
   'use strict';
 
@@ -26,13 +25,13 @@
     }
   }
 
-  document.querySelectorAll('[data-action="copy-email"]').forEach(btn => {
+  document.querySelectorAll('[data-action="copy-email"]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      copyText(EMAIL_ADDRESS, `✓ Correo copiado: ${EMAIL_ADDRESS}`);
+      copyText(EMAIL_ADDRESS, `Correo copiado: ${EMAIL_ADDRESS}`);
     });
   });
 
-  document.querySelectorAll('[data-action="open-whatsapp"]').forEach(btn => {
+  document.querySelectorAll('[data-action="open-whatsapp"]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const msg = encodeURIComponent('Hola Leo! Vi tu portfolio y me gustaría ponerme en contacto con vos.');
       window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, '_blank', 'noopener,noreferrer');
@@ -70,7 +69,7 @@
       const body = encodeURIComponent(`Hola Leo,\n\nSoy ${name} (${email}).\n\nMensaje:\n${message}\n\nEnviado desde tu portfolio web.`);
 
       if (alertEl) {
-        alertEl.textContent = '✓ Preparado. Abriendo cliente de correo...';
+        alertEl.textContent = 'Mensaje listo. Abriendo tu cliente de correo...';
         alertEl.className = 'form-alert success';
       }
 

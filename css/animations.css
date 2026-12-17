@@ -1,19 +1,9 @@
-/* Motion and transitions: respects prefers-reduced-motion */
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* Scroll reveal, decode text character styling, and Hero Mini-Game transitions */
 
 .reveal-item {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.45s var(--ease-architectural), transform 0.45s var(--ease-architectural);
-  will-change: opacity, transform;
+  transition: opacity 0.48s var(--ease-out-expo), transform 0.48s var(--ease-out-expo);
 }
 
 .reveal-item.revealed {
@@ -21,42 +11,153 @@
   transform: translateY(0);
 }
 
-@keyframes stageCrossfade {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+[data-decode] {
+  font-kerning: normal;
+}
+
+/* Interactive 3x3 Signal Grid Mini-Game */
+.minigame-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  border-radius: var(--radius-panel);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.minigame-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.minigame-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.minigame-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: var(--signal-raw);
+  color: var(--signal-ink-on-fill);
+  border: 1px solid #070607;
+  text-transform: uppercase;
+}
+
+.minigame-scores {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.minigame-scores strong {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.minigame-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 280px;
+  margin: 0.25rem auto;
+}
+
+.minigame-pad {
+  aspect-ratio: 1 / 1;
+  min-height: 68px;
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.minigame-pad:hover:not(:disabled) {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.minigame-pad:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.minigame-pad.is-lit {
+  background: var(--signal-raw);
+  color: var(--signal-ink-on-fill);
+  border-color: #070607;
+  transform: scale(1.03);
+}
+
+.minigame-pad.is-miss {
+  background: #E5484D;
+  color: #FFFFFF;
+  border-color: #070607;
+}
+
+.minigame-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.85rem;
+  border-top: 1px var(--border-divider-style) var(--border-hairline);
+}
+
+.minigame-status {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .stage-animate {
-  animation: stageCrossfade 0.36s var(--ease-architectural) forwards;
+  animation: stageFadeIn 0.28s var(--ease-out-expo) both;
 }
 
-@keyframes visorPanelEnter {
+@keyframes stageFadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.99);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-.visor-step-panel {
-  animation: visorPanelEnter 0.32s var(--ease-architectural) forwards;
-}
-
-.card-hover-fx {
-  transition: transform var(--trans-fast), border-color var(--trans-fast), box-shadow var(--trans-fast);
-}
-
-.card-hover-fx:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-card);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

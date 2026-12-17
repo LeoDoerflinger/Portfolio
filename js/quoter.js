@@ -1,5 +1,4 @@
-/* Interactive Project Quoter & Program Configurator */
-
+// Interactive Project Quoter & Program Configurator for Portfolio Alternativo.
 (function () {
   'use strict';
 
@@ -61,7 +60,7 @@
     const planKey = selectedPlanInput ? selectedPlanInput.value : 'institucional';
     const plan = BASE_PLANS[planKey] || BASE_PLANS.institucional;
 
-    const checkedAddons = Array.from(document.querySelectorAll('input[name="quote-addon"]:checked')).map(input => ({
+    const checkedAddons = Array.from(document.querySelectorAll('input[name="quote-addon"]:checked')).map((input) => ({
       id: input.value,
       label: input.getAttribute('data-label') || input.value,
       priceUsd: parseFloat(input.getAttribute('data-price') || '0'),
@@ -107,7 +106,7 @@
   }
 
   function syncTopProgramCards(activePlanKey) {
-    document.querySelectorAll('[data-program-card]').forEach(card => {
+    document.querySelectorAll('[data-program-card]').forEach((card) => {
       const key = card.getAttribute('data-program-card');
       const isSelected = key === activePlanKey;
       const planMeta = BASE_PLANS[key];
@@ -121,10 +120,10 @@
 
       const btn = card.querySelector('[data-select-plan]');
       if (btn && planMeta) {
-        btn.classList.toggle('btn-primary', isSelected);
-        btn.classList.toggle('btn-secondary', !isSelected);
+        btn.classList.toggle('btn-pill-signal', isSelected);
+        btn.classList.toggle('btn-pill-outline', !isSelected);
         btn.innerHTML = isSelected
-          ? '<span>✓ Seleccionado en cotizador</span>'
+          ? '<span>Seleccionado en cotizador</span>'
           : `<span>${planMeta.btnLabel}</span>`;
       }
     });
@@ -143,30 +142,23 @@
 
     syncTopProgramCards(state.plan.id);
 
-    // Update price labels on top cards & quoter radio cards when currency toggles
-    document.querySelectorAll('[data-program-price]').forEach(priceEl => {
+    document.querySelectorAll('[data-program-price]').forEach((priceEl) => {
       const key = priceEl.getAttribute('data-program-price');
       const p = BASE_PLANS[key];
-      if (p) {
-        priceEl.textContent = formatMoney(p.priceUsd);
-      }
+      if (p) priceEl.textContent = formatMoney(p.priceUsd);
     });
 
-    document.querySelectorAll('[data-plan-card]').forEach(card => {
+    document.querySelectorAll('[data-plan-card]').forEach((card) => {
       const key = card.getAttribute('data-plan-card');
       const p = BASE_PLANS[key];
       const priceSpan = card.querySelector('.quoter-opt-price');
-      if (p && priceSpan) {
-        priceSpan.textContent = formatMoney(p.priceUsd);
-      }
+      if (p && priceSpan) priceSpan.textContent = formatMoney(p.priceUsd);
     });
 
-    document.querySelectorAll('input[name="quote-addon"]').forEach(input => {
+    document.querySelectorAll('input[name="quote-addon"]').forEach((input) => {
       const usd = parseFloat(input.getAttribute('data-price') || '0');
       const costSpan = input.closest('.addon-check-card')?.querySelector('.addon-cost');
-      if (costSpan) {
-        costSpan.textContent = `+${formatMoney(usd)}`;
-      }
+      if (costSpan) costSpan.textContent = `+${formatMoney(usd)}`;
     });
 
     if (listEl) {
@@ -178,7 +170,7 @@
       `;
 
       if (state.checkedAddons.length > 0) {
-        state.checkedAddons.forEach(addon => {
+        state.checkedAddons.forEach((addon) => {
           html += `
             <div class="summary-line-item">
               <span>+ ${addon.label}</span>
@@ -209,13 +201,8 @@
       listEl.innerHTML = html;
     }
 
-    if (totalEl) {
-      totalEl.textContent = formatMoney(state.finalTotalUsd);
-    }
-
-    if (weeksEl) {
-      weeksEl.textContent = state.timelineText;
-    }
+    if (totalEl) totalEl.textContent = formatMoney(state.finalTotalUsd);
+    if (weeksEl) weeksEl.textContent = state.timelineText;
   }
 
   function buildPlainTextQuote() {
@@ -228,7 +215,7 @@
 
     if (state.checkedAddons.length > 0) {
       lines.push('• Módulos adicionales:');
-      state.checkedAddons.forEach(a => {
+      state.checkedAddons.forEach((a) => {
         lines.push(`  - ${a.label} (+${formatMoney(a.priceUsd)})`);
       });
     } else {
@@ -250,16 +237,14 @@
     const radio = document.querySelector(`input[name="base-plan"][value="${planKey}"]`);
     if (radio) {
       radio.checked = true;
-      document.querySelectorAll('[data-plan-card]').forEach(card => {
+      document.querySelectorAll('[data-plan-card]').forEach((card) => {
         card.classList.toggle('selected', card.getAttribute('data-plan-card') === planKey);
       });
       renderQuoteSummary();
     }
     if (shouldScroll) {
       const target = document.getElementById('cotizador');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
       if (window.ldApp && window.ldApp.showToast) {
         const p = BASE_PLANS[planKey];
         if (p) window.ldApp.showToast(`Programa seleccionado: ${p.name}`);
@@ -268,8 +253,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    // 1. Top program card buttons & cards
-    document.querySelectorAll('[data-select-plan]').forEach(btn => {
+    document.querySelectorAll('[data-select-plan]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const planKey = btn.getAttribute('data-select-plan');
@@ -277,7 +261,7 @@
       });
     });
 
-    document.querySelectorAll('[data-program-card]').forEach(card => {
+    document.querySelectorAll('[data-program-card]').forEach((card) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('button, a')) return;
         const planKey = card.getAttribute('data-program-card');
@@ -285,15 +269,13 @@
       });
     });
 
-    // 2. Base plan radio cards in Step 1
-    document.querySelectorAll('input[name="base-plan"]').forEach(radio => {
+    document.querySelectorAll('input[name="base-plan"]').forEach((radio) => {
       radio.addEventListener('change', () => {
         selectBasePlan(radio.value, false);
       });
     });
 
-    // 3. Add-on checkboxes
-    document.querySelectorAll('input[name="quote-addon"]').forEach(chk => {
+    document.querySelectorAll('input[name="quote-addon"]').forEach((chk) => {
       chk.addEventListener('change', () => {
         const card = chk.closest('.addon-check-card');
         if (card) card.classList.toggle('checked', chk.checked);
@@ -301,17 +283,15 @@
       });
     });
 
-    // 4. Urgency radio cards
-    document.querySelectorAll('input[name="quote-urgency"]').forEach(radio => {
+    document.querySelectorAll('input[name="quote-urgency"]').forEach((radio) => {
       radio.addEventListener('change', () => {
-        document.querySelectorAll('[data-urgency-card]').forEach(card => {
+        document.querySelectorAll('[data-urgency-card]').forEach((card) => {
           card.classList.toggle('selected', card.getAttribute('data-urgency-card') === radio.value);
         });
         renderQuoteSummary();
       });
     });
 
-    // 5. Currency toggle
     const currBtn = document.getElementById('toggle-currency-btn');
     if (currBtn) {
       currBtn.addEventListener('click', () => {
@@ -323,7 +303,6 @@
       });
     }
 
-    // 6. Action buttons (WhatsApp, Mail, Copy)
     const waBtn = document.getElementById('btn-send-quote-wa');
     if (waBtn) {
       waBtn.addEventListener('click', () => {
@@ -351,7 +330,7 @@
             await navigator.clipboard.writeText(text);
           }
           if (window.ldApp && window.ldApp.showToast) {
-            window.ldApp.showToast('✓ Desglose de cotización copiado al portapapeles');
+            window.ldApp.showToast('Desglose de cotización copiado al portapapeles');
           }
         } catch (err) {
           console.warn('No se pudo copiar:', err);
